@@ -1,0 +1,237 @@
+[
+  {
+    "id": "tab_cplab",
+    "type": "tab",
+    "label": "CPLab - MQTT gateway (starter)",
+    "disabled": false,
+    "info": "Flux de démarrage basé sur les topics documentés et les captures du projet. A compléter avec les traitements validés."
+  },
+  {
+    "id": "broker_local",
+    "type": "mqtt-broker",
+    "name": "Mosquitto local",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "nodered-cplab",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "in_vibration",
+    "type": "mqtt in",
+    "z": "tab_cplab",
+    "name": "Vibrations Tab5 M1",
+    "topic": "cplab/maintenance/vibration",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 120,
+    "wires": [
+      [
+        "json_vibration"
+      ]
+    ]
+  },
+  {
+    "id": "json_vibration",
+    "type": "json",
+    "z": "tab_cplab",
+    "name": "Décoder JSON vibration",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 440,
+    "y": 120,
+    "wires": [
+      [
+        "debug_vibration"
+      ]
+    ]
+  },
+  {
+    "id": "debug_vibration",
+    "type": "debug",
+    "z": "tab_cplab",
+    "name": "Debug vibration M1",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "in_maint_state",
+    "type": "mqtt in",
+    "z": "tab_cplab",
+    "name": "États maintenance",
+    "topic": "cplab/maint/+/state",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 220,
+    "wires": [
+      [
+        "json_maint_state"
+      ]
+    ]
+  },
+  {
+    "id": "json_maint_state",
+    "type": "json",
+    "z": "tab_cplab",
+    "name": "Décoder JSON état",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 440,
+    "y": 220,
+    "wires": [
+      [
+        "debug_maint_state"
+      ]
+    ]
+  },
+  {
+    "id": "debug_maint_state",
+    "type": "debug",
+    "z": "tab_cplab",
+    "name": "Debug états maintenance",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "in_prod_count",
+    "type": "mqtt in",
+    "z": "tab_cplab",
+    "name": "Compteurs production",
+    "topic": "cplab/prod/+/count",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 320,
+    "wires": [
+      [
+        "json_prod_count"
+      ]
+    ]
+  },
+  {
+    "id": "json_prod_count",
+    "type": "json",
+    "z": "tab_cplab",
+    "name": "Décoder JSON production",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 440,
+    "y": 320,
+    "wires": [
+      [
+        "debug_prod_count"
+      ]
+    ]
+  },
+  {
+    "id": "debug_prod_count",
+    "type": "debug",
+    "z": "tab_cplab",
+    "name": "Debug compteurs production",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 740,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "in_all",
+    "type": "mqtt in",
+    "z": "tab_cplab",
+    "name": "Écoute globale (diagnostic)",
+    "topic": "cplab/#",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 420,
+    "wires": [
+      [
+        "debug_all"
+      ]
+    ]
+  },
+  {
+    "id": "debug_all",
+    "type": "debug",
+    "z": "tab_cplab",
+    "name": "Debug global MQTT",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 470,
+    "y": 420,
+    "wires": []
+  }
+]
