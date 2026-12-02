@@ -1,0 +1,663 @@
+[
+  {
+    "id": "9133dd77f0ab464c",
+    "type": "tab",
+    "label": "CPLab - 01 Production",
+    "disabled": false,
+    "info": "Réception des données de production CPLab."
+  },
+  {
+    "id": "a0243fb2d32f4fcc",
+    "type": "tab",
+    "label": "CPLab - 02 Maintenance",
+    "disabled": false,
+    "info": "Réception des états, vibrations et acquittements maintenance."
+  },
+  {
+    "id": "d96c9ec4fac449ff",
+    "type": "tab",
+    "label": "CPLab - 03 Supervision",
+    "disabled": false,
+    "info": "Réception des plans, statistiques et commandes/retours de supervision."
+  },
+  {
+    "id": "b77467b2f5c64344",
+    "type": "tab",
+    "label": "CPLab - 04 Diagnostic",
+    "disabled": false,
+    "info": "Surveillance des Tab5 : présence, heartbeat et diagnostic MQTT."
+  },
+  {
+    "id": "4f9a8bc663ad47d7",
+    "type": "mqtt-broker",
+    "name": "Mosquitto CPLab local",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "01f0d15b9de54fdc",
+    "type": "mqtt in",
+    "z": "9133dd77f0ab464c",
+    "name": "Compteurs postes",
+    "topic": "cplab/prod/+/count",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "dee0051569e945a5"
+      ]
+    ]
+  },
+  {
+    "id": "dee0051569e945a5",
+    "type": "debug",
+    "z": "9133dd77f0ab464c",
+    "name": "DEBUG · Compteurs postes",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "3af3b351ce514cbb",
+    "type": "mqtt in",
+    "z": "9133dd77f0ab464c",
+    "name": "Comptage couleurs",
+    "topic": "cplab/prod/color/count",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "3b6cd9e7da174011"
+      ]
+    ]
+  },
+  {
+    "id": "3b6cd9e7da174011",
+    "type": "debug",
+    "z": "9133dd77f0ab464c",
+    "name": "DEBUG · Comptage couleurs",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "4768156c27f040c4",
+    "type": "mqtt in",
+    "z": "9133dd77f0ab464c",
+    "name": "Dernière couleur",
+    "topic": "cplab/prod/color/last",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 320,
+    "wires": [
+      [
+        "96932d5d85e34cc2"
+      ]
+    ]
+  },
+  {
+    "id": "96932d5d85e34cc2",
+    "type": "debug",
+    "z": "9133dd77f0ab464c",
+    "name": "DEBUG · Dernière couleur",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "65a3b5f355cd4319",
+    "type": "mqtt in",
+    "z": "9133dd77f0ab464c",
+    "name": "Ordre de fabrication",
+    "topic": "cplab/prod/order",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 420,
+    "wires": [
+      [
+        "e6cd901a8e434d76"
+      ]
+    ]
+  },
+  {
+    "id": "e6cd901a8e434d76",
+    "type": "debug",
+    "z": "9133dd77f0ab464c",
+    "name": "DEBUG · Ordre de fabrication",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "7cf5e3295f2a4336",
+    "type": "mqtt in",
+    "z": "9133dd77f0ab464c",
+    "name": "Andon",
+    "topic": "cplab/prod/andon",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 520,
+    "wires": [
+      [
+        "2da7e82d3bb946a4"
+      ]
+    ]
+  },
+  {
+    "id": "2da7e82d3bb946a4",
+    "type": "debug",
+    "z": "9133dd77f0ab464c",
+    "name": "DEBUG · Andon",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "cdf1ae894c464855",
+    "type": "mqtt in",
+    "z": "a0243fb2d32f4fcc",
+    "name": "États machines M1-M4",
+    "topic": "cplab/maint/+/state",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "d3dbbcd7892a4065"
+      ]
+    ]
+  },
+  {
+    "id": "d3dbbcd7892a4065",
+    "type": "debug",
+    "z": "a0243fb2d32f4fcc",
+    "name": "DEBUG · États machines M1-M4",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "5a44df5875234788",
+    "type": "mqtt in",
+    "z": "a0243fb2d32f4fcc",
+    "name": "Vibrations capteur",
+    "topic": "cplab/maintenance/vibration",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "8dafae6141bf4c2b"
+      ]
+    ]
+  },
+  {
+    "id": "8dafae6141bf4c2b",
+    "type": "debug",
+    "z": "a0243fb2d32f4fcc",
+    "name": "DEBUG · Vibrations capteur",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "28c12d2e356a4462",
+    "type": "mqtt in",
+    "z": "a0243fb2d32f4fcc",
+    "name": "Statistiques maintenance",
+    "topic": "cplab/maint/+/stats",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 320,
+    "wires": [
+      [
+        "61c98a1c3e1046ce"
+      ]
+    ]
+  },
+  {
+    "id": "61c98a1c3e1046ce",
+    "type": "debug",
+    "z": "a0243fb2d32f4fcc",
+    "name": "DEBUG · Statistiques maintenance",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "202e6cb93b8f403e",
+    "type": "mqtt in",
+    "z": "a0243fb2d32f4fcc",
+    "name": "Plans maintenance",
+    "topic": "cplab/maint/+/plan/set",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 420,
+    "wires": [
+      [
+        "8d73a6dadc2f40e5"
+      ]
+    ]
+  },
+  {
+    "id": "8d73a6dadc2f40e5",
+    "type": "debug",
+    "z": "a0243fb2d32f4fcc",
+    "name": "DEBUG · Plans maintenance",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "af84073666634c77",
+    "type": "mqtt in",
+    "z": "a0243fb2d32f4fcc",
+    "name": "Acquittements maintenance",
+    "topic": "cplab/maint/+/ack",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 520,
+    "wires": [
+      [
+        "ed29b1f06a7148c0"
+      ]
+    ]
+  },
+  {
+    "id": "ed29b1f06a7148c0",
+    "type": "debug",
+    "z": "a0243fb2d32f4fcc",
+    "name": "DEBUG · Acquittements maintenance",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "f5a088132de7452b",
+    "type": "mqtt in",
+    "z": "d96c9ec4fac449ff",
+    "name": "Accusés Tab5",
+    "topic": "cplab/ack/+",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "a4562ba22aaa4716"
+      ]
+    ]
+  },
+  {
+    "id": "a4562ba22aaa4716",
+    "type": "debug",
+    "z": "d96c9ec4fac449ff",
+    "name": "DEBUG · Accusés Tab5",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "39c9fe68708f407e",
+    "type": "mqtt in",
+    "z": "d96c9ec4fac449ff",
+    "name": "Messages vers Tab5 · contrôle du retour",
+    "topic": "cplab/cmd/+/msg",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 240,
+    "wires": [
+      [
+        "8428401fd83648fb"
+      ]
+    ]
+  },
+  {
+    "id": "8428401fd83648fb",
+    "type": "debug",
+    "z": "d96c9ec4fac449ff",
+    "name": "DEBUG · Messages vers Tab5 · contrôle du retour",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "1bdbfeb9d22c424d",
+    "type": "mqtt in",
+    "z": "d96c9ec4fac449ff",
+    "name": "Actions vers Tab5 · contrôle du retour",
+    "topic": "cplab/cmd/+/action",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 360,
+    "wires": [
+      [
+        "0a1f6c0fbb7b45f0"
+      ]
+    ]
+  },
+  {
+    "id": "0a1f6c0fbb7b45f0",
+    "type": "debug",
+    "z": "d96c9ec4fac449ff",
+    "name": "DEBUG · Actions vers Tab5 · contrôle du retour",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "9872e8f93c554545",
+    "type": "mqtt in",
+    "z": "b77467b2f5c64344",
+    "name": "Présence Tab5 (LWT)",
+    "topic": "cplab/status/+",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "5e2a7474da1c48a5"
+      ]
+    ]
+  },
+  {
+    "id": "5e2a7474da1c48a5",
+    "type": "debug",
+    "z": "b77467b2f5c64344",
+    "name": "DEBUG · Présence Tab5 (LWT)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "6e6078b36c384f8c",
+    "type": "mqtt in",
+    "z": "b77467b2f5c64344",
+    "name": "Heartbeat Tab5",
+    "topic": "cplab/hb/+",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "4f9a8bc663ad47d7",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 260,
+    "wires": [
+      [
+        "e733b2447ea3436f"
+      ]
+    ]
+  },
+  {
+    "id": "e733b2447ea3436f",
+    "type": "debug",
+    "z": "b77467b2f5c64344",
+    "name": "DEBUG · Heartbeat Tab5",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "2d56d4b5addc44ce",
+    "type": "comment",
+    "z": "9133dd77f0ab464c",
+    "name": "À savoir",
+    "info": "Topics publiés par les Tab5 de production et par le superviseur. Les nœuds sont en écoute seule.",
+    "x": 180,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "538f3a5ee546481f",
+    "type": "comment",
+    "z": "a0243fb2d32f4fcc",
+    "name": "À savoir",
+    "info": "Le topic vibration est conservé tel qu'utilisé par la Tab5 de test. Les états normalisés sont publiés sur maint/mN/state.",
+    "x": 180,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "2740bf5d53b844ef",
+    "type": "comment",
+    "z": "d96c9ec4fac449ff",
+    "name": "À savoir",
+    "info": "Onglet d'observation des échanges. Les commandes et plans sont publiés par le HTML ou par des nœuds MQTT Out ajoutés ultérieurement.",
+    "x": 180,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "ccefc11a52a8415a",
+    "type": "comment",
+    "z": "b77467b2f5c64344",
+    "name": "À savoir",
+    "info": "Un heartbeat est normalement émis toutes les 10 secondes. Le statut online/offline est conservé (LWT).",
+    "x": 180,
+    "y": 40,
+    "wires": []
+  }
+]
